@@ -11,6 +11,7 @@ yarn.lock
 .env.local
 data.json
 
+
 # System files
 .DS_Store
 Thumbs.db
@@ -52,5 +53,5 @@ coverage/
 .nyc_output/
 .coverage/
 
-.README.md
+README.md
 LICENSE
