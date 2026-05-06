@@ -145,7 +145,8 @@ function renderTable() {
                 room.status === "Maintenance" ? "bg-maintenance" : "bg-locked";
 
         const hasSchedules = room.schedules && room.schedules.length > 0;
-        const instructorName = hasSchedules ? room.schedules[0].instructor : room.instructor;
+        const instructorUsername = hasSchedules ? room.schedules[0].instructor : room.instructor;
+        const instructorName = getInstructorFullName(instructorUsername);
         const capitalizedName = instructorName ? instructorName.charAt(0).toUpperCase() + instructorName.slice(1) : '';
         const scheduleInfo = hasSchedules ? `
             <br><small style="color: var(--accent);">${room.schedules[0].date}</small>
@@ -415,7 +416,7 @@ function openCompleteSessionModal(index) {
                         <h4 style="margin: 0 0 10px 0; color: var(--accent);">Current Session - Ending Now</h4>
                         <div style="font-size: 0.95rem;">
                             <p style="margin: 5px 0;"><strong>Room No:</strong> ${room.id}</p>
-                            <p style="margin: 5px 0;"><strong>Instructor:</strong> ${currentSchedule.instructor}</p>
+                            <p style="margin: 5px 0;"><strong>Instructor:</strong> ${getInstructorFullName(currentSchedule.instructor)}</p>
                             <p style="margin: 5px 0;"><strong>Category:</strong> ${room.category}</p>
                             <p style="margin: 5px 0;"><strong>Date:</strong> ${currentSchedule.date}</p>
                             <p style="margin: 5px 0;"><strong>Time:</strong> ${currentSchedule.startTime} - ${currentSchedule.endTime}</p>
@@ -426,7 +427,7 @@ function openCompleteSessionModal(index) {
                         <div class="session-info-box" style="background: #e8f5e9; padding: 15px; border-radius: 8px; border-left: 4px solid var(--success); margin-bottom: 20px;">
                             <h4 style="margin: 0 0 10px 0; color: var(--success);">Next Schedule</h4>
                             <div style="font-size: 0.95rem;">
-                                <p style="margin: 5px 0;"><strong>Instructor:</strong> ${nextSchedule.instructor}</p>
+                                <p style="margin: 5px 0;"><strong>Instructor:</strong> ${getInstructorFullName(nextSchedule.instructor)}</p>
                                 <p style="margin: 5px 0;"><strong>Date:</strong> ${nextSchedule.date}</p>
                                 <p style="margin: 5px 0;"><strong>Time:</strong> ${nextSchedule.startTime} - ${nextSchedule.endTime}</p>
                                 <p style="margin: 5px 0;"><strong>Category:</strong> ${room.category}</p>
@@ -458,7 +459,7 @@ function openCompleteSessionModal(index) {
                                         <div style="background: white; padding: 12px; margin: 8px 0; border-radius: 6px; border-left: 4px solid var(--success); font-size: 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px;">
                                                 <div style="flex: 1;">
-                                                    <p style="margin: 0;"><strong style="color: var(--success);">#${idx + 2}</strong> <strong>${sched.instructor}</strong></p>
+                                                    <p style="margin: 0;"><strong style="color: var(--success);">#${idx + 2}</strong> <strong>${getInstructorFullName(sched.instructor)}</strong></p>
                                                 </div>
                                                 <span style="background: ${statusColor}; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.7rem; font-weight: 700; white-space: nowrap;">
                                                     ${statusIcon} ${room.status.toUpperCase()}

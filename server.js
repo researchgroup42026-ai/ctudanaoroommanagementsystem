@@ -291,10 +291,10 @@ server.listen(PORT, '0.0.0.0', () => {
     }
 
     console.log('\n╔════════════════════════════════════════════════════════════╗');
-    console.log('║        CTU ROOM MANAGEMENT SYSTEM - SERVER STARTED        ║');
+    console.log('║        CTU ROOM MANAGEMENT SYSTEM - SERVER STARTED           ║');
     console.log('╠════════════════════════════════════════════════════════════╣');
     console.log(`║ Server running on port: ${PORT}`);
-    console.log('║ Access the system from any device on the network:         ║');
+    console.log('║ Access the system from any device on the network:            ║');
     ips.forEach(ip => {
         console.log(`║   • http://${ip}:${PORT}`);
     });

@@ -52,7 +52,7 @@ function renderRequestsTable(filter = 'all') {
     tbody.innerHTML = filteredRequests.map(req => `
         <tr>
             <td><strong>#${req.id.toString().slice(-6)}</strong></td>
-            <td>${req.instructor}</td>
+            <td>${getInstructorFullName(req.instructor)}</td>
             <td><strong>Room ${req.roomId}</strong></td>
             <td>${req.roomCategory}</td>
             <td>
@@ -100,7 +100,7 @@ function approveRequest(requestId) {
     const request = pendingRequests.find(r => r.id === requestId);
     if (!request) return;
 
-    if (!confirm(`Approve request for Room ${request.roomId} by ${request.instructor}?`)) return;
+    if (!confirm(`Approve request for Room ${request.roomId} by ${getInstructorFullName(request.instructor)}?`)) return;
 
     // Find the base room (type 'register')
     const baseRoom = allRooms.find(r => r.type === 'register' && r.id === request.roomId);
@@ -226,7 +226,7 @@ function rejectRequest(requestId) {
     const request = pendingRequests.find(r => r.id === requestId);
     if (!request) return;
 
-    const reason = prompt(`Reject request for Room ${request.roomId} by ${request.instructor}?\n\nEnter reason (optional):`);
+    const reason = prompt(`Reject request for Room ${request.roomId} by ${getInstructorFullName(request.instructor)}?\n\nEnter reason (optional):`);
     if (reason === null) return;
 
     request.status = 'rejected';

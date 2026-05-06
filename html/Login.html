@@ -44,22 +44,6 @@
                         </div>
                     </div>
 
-                    <div class="role-selection">
-                        <p class="role-label">Select your role:</p>
-                        <div class="role-buttons">
-                            <button class="role-btn instructor" onclick="selectRole('instructor')">
-                                <span class="role-icon">👨‍🏫</span>
-                                <span class="role-text">Log in as Instructor</span>
-                                <span class="role-desc">Request room schedules</span>
-                            </button>
-                            <button class="role-btn admin" onclick="selectRole('admin')">
-                                <span class="role-icon">⚙️</span>
-                                <span class="role-text">Log in as Admin</span>
-                                <span class="role-desc">Manage all rooms & requests</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <button class="btn-login" onclick="performLogin()">Sign In</button>
 
                     <div class="switch-mode">
@@ -70,15 +54,18 @@
                 <!-- Register Mode -->
                 <div id="registerMode" style="display: none;">
                     <div class="input-group">
-                        <label>Username / ID *</label>
-                        <input type="text" id="regUsername" placeholder="Choose a username"
+                        <label>Username / ID * <span style="font-size: 0.85em; color: #666;">(For Login)</span></label>
+                        <input type="text" id="regUsername" placeholder="e.g., INSTR001 or john_doe"
                             onblur="checkUsernameAvailability()">
+                        <small style="color: #666;">This is your account ID used for signing in</small>
                         <span id="usernameStatus" class="field-status"></span>
                     </div>
 
                     <div class="input-group">
-                        <label>Full Name *</label>
-                        <input type="text" id="regFullName" placeholder="Enter your full name">
+                        <label>Full Name * <span style="font-size: 0.85em; color: #666;">(Display Name)</span></label>
+                        <input type="text" id="regFullName" placeholder="e.g., John Smith">
+                        <small style="color: #666;">Your actual name - displayed in Admin and Instructor
+                            Dashboards</small>
                     </div>
 
                     <div class="input-group">
@@ -95,7 +82,7 @@
                     <div class="input-group">
                         <label>Password *</label>
                         <div class="password-input-wrapper">
-                            <input type="password" id="regPassword" placeholder="Create password (min 6 characters)"
+                            <input type="password" id="regPassword" placeholder="Create password"
                                 onkeyup="checkPasswordStrength()">
                             <button type="button" class="btn-toggle-password"
                                 onclick="togglePasswordVisibility('regPassword')">👁️</button>
@@ -112,17 +99,6 @@
                                 onclick="togglePasswordVisibility('regConfirmPassword')">👁️</button>
                         </div>
                         <span id="passwordMatch" class="field-status"></span>
-                    </div>
-
-                    <div class="role-selection">
-                        <p class="role-label">Register as:</p>
-                        <div class="role-buttons">
-                            <button class="role-btn instructor" onclick="selectRegRole('instructor')">
-                                <span class="role-icon">👨‍🏫</span>
-                                <span class="role-text">Instructor</span>
-                                <span class="role-desc">Request room schedules</span>
-                            </button>
-                        </div>
                     </div>
 
                     <div class="input-group checkbox-group">
@@ -176,7 +152,7 @@
                             <label>New Password *</label>
                             <div class="password-input-wrapper">
                                 <input type="password" id="recoveryNewPassword2"
-                                    placeholder="Enter new password (min 6 characters)">
+                                    placeholder="Enter new password">
                                 <button type="button" class="btn-toggle-password"
                                     onclick="togglePasswordVisibility('recoveryNewPassword2')">👁️</button>
                             </div>

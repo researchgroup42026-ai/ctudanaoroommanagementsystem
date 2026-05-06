@@ -72,7 +72,7 @@ function renderMonitoringTable() {
         return `
         <tr style="${row.isFirst ? '' : 'background: #f9f9f9;'}" data-date="${row.schedule.date}" data-status="${row.room.status}" data-instructor="${row.schedule.instructor.toLowerCase()}" data-category="${row.room.category.toLowerCase()}" data-room="${row.room.id}">
             <td><strong>${row.room.id}</strong></td>
-            <td>${queueIndicator} ${row.schedule.instructor}</td>
+            <td>${queueIndicator} ${getInstructorFullName(row.schedule.instructor)}</td>
             <td>${row.room.category}</td>
             <td class="monitor-date">${formattedDate}</td>
             <td class="monitor-time">${row.schedule.startTime || '--:--'}</td>
@@ -206,7 +206,7 @@ function viewRoomQueue(roomId, date) {
                             <div style="padding: 12px; background: ${idx === 0 ? '#e8f5e9' : '#f5f5f5'}; border-radius: 8px; border-left: 4px solid ${idx === 0 ? '#27ae60' : '#bdc3c7'};">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                                     <span style="font-weight: 600; font-size: 14px;">
-                                        ${idx === 0 ? '🟢 CURRENT' : `#${idx}`} - ${schedule.instructor}
+                                        ${idx === 0 ? '🟢 CURRENT' : `#${idx}`} - ${getInstructorFullName(schedule.instructor)}
                                     </span>
                                     <span style="background: #c0392b; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">
                                         ${schedule.startTime} - ${schedule.endTime}
@@ -249,7 +249,8 @@ function closeRoomQueueModal() {
  * @param {string} instructor - Instructor name
  */
 function removeFutureSchedule(roomId, date, startTime, endTime, instructor) {
-    if (!confirm(`Are you sure you want to remove the schedule for Room ${roomId} on ${formatDate(date)} (${startTime} - ${endTime}) by ${instructor}? This will mark the instructor's request as rejected.`)) {
+    const instructorFullName = getInstructorFullName(instructor);
+    if (!confirm(`Are you sure you want to remove the schedule for Room ${roomId} on ${formatDate(date)} (${startTime} - ${endTime}) by ${instructorFullName}? This will mark the instructor's request as rejected.`)) {
         return;
     }
 

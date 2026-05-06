@@ -207,6 +207,20 @@ window.onclick = function (event) {
     }
 };
 
+/**
+ * Get instructor's full name from username
+ * @param {string} username - The instructor's username
+ * @returns {string} The instructor's full name or username if not found
+ */
+function getInstructorFullName(username) {
+    if (!username || typeof usersDatabase === 'undefined') {
+        return username || 'Unknown';
+    }
+
+    const user = usersDatabase.find(u => u.username.toLowerCase() === username.toLowerCase());
+    return user ? user.fullName : username;
+}
+
 // Export for use in other modules
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {

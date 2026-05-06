@@ -5,17 +5,6 @@
 // Current user session
 let currentUser = null;
 let currentRole = null;
-let selectedRole = null;
-
-/**
- * Select role for login
- * @param {string} role - 'instructor' or 'admin'
- */
-function selectRole(role) {
-    selectedRole = role;
-    document.querySelectorAll('#loginMode .role-btn').forEach(btn => btn.classList.remove('selected'));
-    document.querySelector(`#loginMode .role-btn.${role}`).classList.add('selected');
-}
 
 /**
  * Switch to registration mode
@@ -25,6 +14,11 @@ function switchToRegister() {
     document.getElementById('registerMode').style.display = 'block';
     document.getElementById('loginError').textContent = '';
     clearLoginForm();
+
+    // Initialize registration with instructor role
+    if (typeof initializeRegistration === 'function') {
+        initializeRegistration();
+    }
 }
 
 /**
@@ -67,8 +61,6 @@ function switchToRecovery(username = '') {
 function clearLoginForm() {
     document.getElementById('loginUsername').value = '';
     document.getElementById('loginPassword').value = '';
-    selectedRole = null;
-    document.querySelectorAll('#loginMode .role-btn').forEach(btn => btn.classList.remove('selected'));
 }
 
 /**
@@ -88,10 +80,6 @@ function performLogin() {
         errorDiv.textContent = 'Please enter your password';
         return;
     }
-    if (!selectedRole) {
-        errorDiv.textContent = 'Please select a role (Instructor or Admin)';
-        return;
-    }
 
     // Find user in database
     const user = usersDatabase.find(u => u.username.toLowerCase() === username);
@@ -106,11 +94,6 @@ function performLogin() {
         return;
     }
 
-    if (user.role !== selectedRole) {
-        errorDiv.textContent = `This account is registered as "${user.role}", not "${selectedRole}". Please select the correct role.`;
-        return;
-    }
-
     // Successful login - update user stats
     user.lastLogin = new Date().toISOString();
     user.loginCount++;
@@ -118,14 +101,14 @@ function performLogin() {
     user.isNewAccount = false;
     saveUsersDatabase();
 
-    // Set current session
+    // Set current session based on user's role
     currentUser = username;
-    currentRole = selectedRole;
+    currentRole = user.role;
 
     // Store session and authentication
     saveSession({
         username,
-        role: selectedRole,
+        role: user.role,
         fullName: user.fullName,
         isNewAccount: isNewAccount
     });
@@ -135,16 +118,16 @@ function performLogin() {
         setCurrentUser({
             username: username,
             fullName: user.fullName,
-            role: selectedRole,
+            role: user.role,
             email: user.email,
             loginTime: new Date().toISOString()
         });
     }
 
-    // Show appropriate view
+    // Show appropriate view and redirect based on user's role
     document.getElementById('loginView').style.display = 'none';
 
-    if (selectedRole === 'instructor') {
+    if (user.role === 'instructor') {
         window.location.href = '/html/InstructorDashboard.html';
     } else {
         window.location.href = '/html/AdminDashboard.html';
@@ -159,7 +142,6 @@ function performLogin() {
 function logout() {
     currentUser = null;
     currentRole = null;
-    selectedRole = null;
     clearSession();
 
     // SECURITY: Clear authentication from localStorage

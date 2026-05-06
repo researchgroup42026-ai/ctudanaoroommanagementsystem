@@ -9,19 +9,10 @@ let isPasswordValid = false;
 let isPasswordMatched = false;
 
 /**
- * Select role for registration
- * @param {string} role - 'instructor' or 'admin'
+ * Initialize registration with instructor role (no role selection UI)
  */
-function selectRegRole(role) {
-    // SECURITY: Block admin role selection
-    if (role === 'admin') {
-        showNotification('Admin registration is disabled. Only instructors can create accounts.', 'error');
-        return;
-    }
-
-    selectedRegRole = role;
-    document.querySelectorAll('#registerMode .role-btn').forEach(btn => btn.classList.remove('selected'));
-    document.querySelector(`#registerMode .role-btn.${role}`).classList.add('selected');
+function initializeRegistration() {
+    selectedRegRole = 'instructor';
     validateRegistrationForm();
 }
 
@@ -36,7 +27,6 @@ function clearRegisterForm() {
     document.getElementById('regPassword').value = '';
     document.getElementById('regConfirmPassword').value = '';
     document.getElementById('regTerms').checked = false;
-    selectedRegRole = null;
 
     // Clear validation states
     document.getElementById('usernameStatus').textContent = '';
@@ -44,7 +34,6 @@ function clearRegisterForm() {
     document.getElementById('passwordStrength').innerHTML = '';
     document.getElementById('passwordMatch').textContent = '';
     document.getElementById('passwordMatch').className = 'field-status';
-    document.querySelectorAll('#registerMode .role-btn').forEach(btn => btn.classList.remove('selected'));
 
     isUsernameAvailable = false;
     isPasswordValid = false;
@@ -191,8 +180,7 @@ function updateRegisterButton() {
         isPasswordValid &&
         isPasswordMatched &&
         termsChecked &&
-        fullName &&
-        selectedRegRole;
+        fullName;
 
     btn.disabled = !isValid;
 }
@@ -207,13 +195,6 @@ function performRegistration() {
     const phoneNumber = document.getElementById('regPhoneNumber').value.trim();
     const password = document.getElementById('regPassword').value;
     const messageEl = document.getElementById('registerMessage');
-
-    // SECURITY: Block admin registration
-    if (selectedRegRole === 'admin') {
-        messageEl.textContent = 'Admin accounts cannot be created through registration. Please contact system administrator.';
-        messageEl.className = 'register-message error';
-        return;
-    }
 
     // Final validation checks
     if (!isUsernameAvailable) {
